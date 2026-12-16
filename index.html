@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>Arad Games — Your next adventure</title>
+<meta name="description" content="Play original browser games on Arad Games, starting with Wildwater Fishing.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="Arad Games home"><span class="mark"><span></span><span></span><span></span></span><span>ARAD<span class="brand-accent">GAMES</span></span></a>
+  <nav><a href="#home" class="navlink active" data-view="all">Home</a><a href="#library" class="navlink" data-view="all">All games</a><a href="#library" class="navlink" data-view="favorites">Favorites</a></nav>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search games" aria-label="Search games"><kbd>/</kbd></label>
+</header>
+<main id="home">
+<section class="hero" aria-labelledby="hero-title">
+ <div class="hero-img"></div>
+ <div class="hero-copy">
+ <div class="feature"><span></span> Featured game</div>
+ <h1 id="hero-title">WILDWATER<span>FISHING</span></h1>
+ <p>Find your spot. Cast your line. Explore the open alpine lake, reel in trophy fish and build your fishing collection.</p>
+ <div class="tags"><span>Simulation</span><span>3D</span><span>Single player</span></div>
+ <div class="hero-actions"><button class="primary" id="heroPlay"><span class="triangle"></span> Play now</button><button class="favorite hero-fav" data-favorite="wildwater" aria-label="Add Wildwater to favorites" aria-pressed="false">♡</button></div>
+ </div>
+
+</section>
+<section id="library">
+ <div class="section-heading"><div><h2>Explore games</h2><p>Start your next adventure.</p></div><div class="filters" aria-label="Filter games"><button class="selected" data-view="all">All games</button><button data-view="simulation">Simulation</button><button data-view="favorites">Favorites</button></div></div>
+ <div class="library-grid" id="games"></div>
+ <div class="empty" id="empty" hidden><h3>No games found</h3><p id="empty-message">Try a different search.</p><button id="reset" class="secondary">Browse all games</button></div>
+</section>
+<section class="note"><div class="note-mark">+</div><div><h3>More games on the way</h3><p>Arad Games is just getting started. Check back for new adventures.</p></div></section>
+</main>
+<footer><a class="brand small" href="#home"><span class="mark"><span></span><span></span><span></span></span><span>ARAD<span class="brand-accent">GAMES</span></span></a><span>Original browser games · Designed for play</span><span>© 2026 Arad Games</span></footer>
+<dialog id="player"><div class="player-bar"><button id="closePlayer" class="secondary">✕ <span>Back to games</span></button><strong id="playerTitle">Wildwater Fishing</strong><div class="player-buttons"><a id="newTab" class="secondary" target="_blank" rel="noopener">Open game</a><button id="fullscreen" class="secondary">⛶ Fullscreen</button></div></div><iframe id="gameFrame" title="Game player" allow="fullscreen; autoplay" allowfullscreen></iframe><p class="player-help">Keyboard and mouse recommended · Press M in Wildwater to open the shop · Esc releases mouse capture</p></dialog>
+<script src="app.js"></script>
+</body></html>
