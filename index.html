@@ -578,6 +578,495 @@ if(!reducedMotion)t+=.004;
 
 frame();
 
+
+
+  <!-- BSG GAMES ACCOUNT SYSTEM -->
+<style>
+#accountBtn {
+    background: linear-gradient(135deg,#258aff,#124dc7);
+    color: white;
+    border: 1px solid #ffffff30;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#accountBtn:hover {
+    box-shadow: 0 0 25px #258aff80;
+    transform: scale(1.05);
+}
+
+#accountModal {
+    background: #10141df5;
+    color: white;
+    border: 1px solid #ffffff25;
+    border-radius: 24px;
+    padding: 30px;
+    width: min(400px,92vw);
+    box-shadow: 0 0 80px #126aff30;
+    backdrop-filter: blur(30px);
+}
+
+#accountModal::backdrop {
+    background: #000000bb;
+    backdrop-filter: blur(10px);
+}
+
+#accountModal h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin: 15px 0;
+}
+
+#accountModal p {
+    color: #aab8d0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#accountModal input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: #080c14;
+    border: 1px solid #ffffff25;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#accountModal input:focus {
+    outline: 2px solid #358cff;
+}
+
+#accountModal button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#accountModal .authPrimary {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#349aff,#1453ca);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+#accountModal .authPrimary:hover {
+    filter: brightness(1.2);
+}
+
+#accountModal .authLink {
+    background: transparent;
+    border: none;
+    color: #74b6ff;
+    padding: 10px;
+    font-size: 14px;
+}
+
+#accountModal .authClose {
+    float: right;
+    border: none;
+    background: #ffffff12;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+#accountModal .authLogo {
+    font-size: 20px;
+    font-weight: 900;
+    color: #65aaff;
+    letter-spacing: 3px;
+}
+
+#accountModal .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #bac7da;
+    font-size: 14px;
+}
+
+#accountModal .remember input {
+    width: 18px;
+    height: 18px;
+    accent-color: #268aff;
+}
+
+#accountModal .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#268aff,#753aff);
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px auto;
+}
+
+#accountModal [hidden] {
+    display: none !important;
+}
+
+#accountModal button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+@media(max-width:550px) {
+    nav .btn {
+        display: none;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    #accountBtn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+</style>
+
+<dialog id="accountModal">
+
+    <button class="authClose"
+        id="closeAccount"
+        aria-label="Close">✕</button>
+
+    <div class="authLogo">BSG GAMES</div>
+
+    <h2 id="authTitle">Welcome back</h2>
+
+    <p id="authMessage" role="status">
+        Sign in to your BSG Games account.
+    </p>
+
+    <form id="authForm" hidden>
+
+        <input
+            id="authEmail"
+            type="email"
+            placeholder="Email address"
+            autocomplete="username"
+            required>
+
+        <input
+            id="authPassword"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required>
+
+        <label class="remember">
+            <input type="checkbox" id="rememberMe">
+            Remember me
+        </label>
+
+        <button class="authPrimary" id="submitAuth">
+            Sign in
+        </button>
+
+        <button type="button" class="authLink" id="switchAuth">
+            Create account
+        </button>
+
+        <button type="button" class="authLink" id="forgotAuth">
+            Forgot password?
+        </button>
+
+    </form>
+
+    <div id="userProfile" hidden>
+
+        <div class="avatar" id="userAvatar">B</div>
+
+        <h2 style="text-align:center">My Account</h2>
+
+        <p id="profileEmail" style="text-align:center"></p>
+
+        <button class="authPrimary" id="logoutBtn">
+            Sign out
+        </button>
+
+    </div>
+
+</dialog>
+
+<script type="module">
+
+// REPLACE THIS WITH YOUR FIREBASE WEB CONFIG
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+};
+
+const get = id => document.getElementById(id);
+
+const modal = get("accountModal");
+const form = get("authForm");
+const message = get("authMessage");
+const profile = get("userProfile");
+
+const accountButton = document.createElement("button");
+
+accountButton.id = "accountBtn";
+accountButton.textContent = "Sign in";
+
+const navigation = document.querySelector("nav");
+
+if (navigation) {
+    navigation.appendChild(accountButton);
+} else {
+    document.body.appendChild(accountButton);
+    accountButton.style.cssText =
+        "position:fixed;top:20px;right:20px;z-index:100;";
+}
+
+accountButton.onclick = () => modal.showModal();
+
+get("closeAccount").onclick = () => modal.close();
+
+modal.addEventListener("close", () => {
+    get("authPassword").value = "";
+});
+
+let auth;
+let api;
+let signup = false;
+
+function showLogin() {
+    signup = false;
+
+    get("authTitle").textContent = "Welcome back";
+    get("submitAuth").textContent = "Sign in";
+    get("switchAuth").textContent = "Create account";
+    get("forgotAuth").hidden = false;
+
+    get("authPassword").autocomplete = "current-password";
+
+    message.textContent =
+        "Sign in to your BSG Games account.";
+}
+
+get("switchAuth").onclick = () => {
+
+    if (signup) {
+        showLogin();
+        return;
+    }
+
+    signup = true;
+
+    get("authTitle").textContent = "Create account";
+    get("submitAuth").textContent = "Create account";
+    get("switchAuth").textContent = "Already have an account?";
+    get("forgotAuth").hidden = true;
+
+    get("authPassword").autocomplete = "new-password";
+
+    message.textContent =
+        "Join BSG Games for free.";
+};
+
+function displayError(error) {
+
+    const errors = {
+        "auth/invalid-email": "Enter a valid email address.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/weak-password": "Choose a stronger password.",
+        "auth/email-already-in-use": "Try signing in or resetting your password.",
+        "auth/network-request-failed": "Check your internet connection.",
+        "auth/too-many-requests": "Too many attempts. Try again later.",
+        "auth/operation-not-allowed": "Email sign-in is not enabled."
+    };
+
+    message.textContent =
+        errors[error.code] || "Account request failed. Please try again.";
+}
+
+async function setupAccounts() {
+
+    if (firebaseConfig.apiKey === "YOUR_API_KEY") {
+        message.textContent =
+            "Accounts are coming soon. You can still download all games.";
+        return;
+    }
+
+    try {
+
+        const base =
+            "https://www.gstatic.com/firebasejs/11.10.0/";
+
+        const [firebase, firebaseAuth] = await Promise.all([
+            import(base + "firebase-app.js"),
+            import(base + "firebase-auth.js")
+        ]);
+
+        api = firebaseAuth;
+
+        const app = firebase.initializeApp(firebaseConfig);
+
+        auth = api.getAuth(app);
+
+        api.onAuthStateChanged(auth, user => {
+
+            if (user) {
+
+                form.hidden = true;
+                profile.hidden = false;
+
+                get("authTitle").textContent = "Welcome!";
+                message.textContent = "You are signed in.";
+
+                get("profileEmail").textContent = user.email;
+
+                get("userAvatar").textContent =
+                    user.email.charAt(0).toUpperCase();
+
+                accountButton.textContent = "My Account";
+
+            } else {
+
+                form.hidden = false;
+                profile.hidden = true;
+
+                accountButton.textContent = "Sign in";
+
+                showLogin();
+            }
+        });
+
+    } catch (error) {
+
+        message.textContent =
+            "Account service unavailable. Please try again later.";
+    }
+}
+
+form.onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (!auth) return;
+
+    const email = get("authEmail").value.trim();
+    const password = get("authPassword").value;
+    const remember = get("rememberMe").checked;
+    const creating = signup;
+
+    get("submitAuth").disabled = true;
+    get("switchAuth").disabled = true;
+    get("forgotAuth").disabled = true;
+
+    message.textContent = "Please wait...";
+
+    try {
+
+        await api.setPersistence(
+            auth,
+            remember
+                ? api.browserLocalPersistence
+                : api.browserSessionPersistence
+        );
+
+        if (creating) {
+
+            await api.createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+        } else {
+
+            await api.signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+        }
+
+        form.reset();
+
+    } catch (error) {
+
+        displayError(error);
+
+    } finally {
+
+        get("submitAuth").disabled = false;
+        get("switchAuth").disabled = false;
+        get("forgotAuth").disabled = false;
+    }
+};
+
+get("forgotAuth").onclick = async () => {
+
+    if (!auth) return;
+
+    const email = get("authEmail").value.trim();
+
+    if (!email) {
+        message.textContent = "Enter your email address first.";
+        return;
+    }
+
+    get("forgotAuth").disabled = true;
+
+    try {
+
+        await api.sendPasswordResetEmail(auth, email);
+
+        message.textContent =
+            "If your account exists, check your email for a reset link.";
+
+    } catch (error) {
+
+        displayError(error);
+
+    } finally {
+
+        get("forgotAuth").disabled = false;
+    }
+};
+
+get("logoutBtn").onclick = async () => {
+
+    if (!auth) return;
+
+    try {
+
+        await api.signOut(auth);
+        form.reset();
+        modal.close();
+
+    } catch (error) {
+
+        displayError(error);
+    }
+};
+
+setupAccounts();
+
+</script>
+<!-- END BSG ACCOUNT SYSTEM -->
+
 </script>
 </body>
 </html>
