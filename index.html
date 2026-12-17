@@ -1,1 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSG Games</title><style>*{box-sizing:border-box}body{margin:0;background:#090b12;color:white;font:16px Arial,sans-serif}header{padding:24px 6%;background:#10131e;font-size:28px;font-weight:bold}header span{color:#9865ff}.hero{text-align:center;padding:60px 20px;background:radial-gradient(ellipse at top,#30205c,#090b12 75%)}h1{font-size:clamp(32px,6vw,52px);margin:0}p{color:#a8adbf;line-height:1.6}input{width:min(450px,90%);padding:16px;background:#171b29;border:1px solid #34394c;border-radius:12px;color:white;font:inherit}main{max-width:1150px;margin:auto;padding:24px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}.game{background:#141824;border:1px solid #2b3040;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.cover{height:200px;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,var(--accent),#10131e)}.info{padding:22px;flex:1;display:flex;flex-direction:column}.info h2{margin:12px 0 0}.info p{flex:1}.tag{color:#72f0a4;font-size:12px;font-weight:bold}button{background:linear-gradient(135deg,#7542ff,#a35cff);color:white;border:0;border-radius:10px;padding:16px;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}footer{text-align:center;color:#a8adbf;padding:35px}.help{margin-top:35px;padding:20px;background:#141824;border-radius:14px}</style></head><body><header>BSG <span>GAMES</span></header><section class="hero"><h1>Your Next Adventure.</h1><p>Discover and download free games.</p><input id="search" placeholder="Search games..." aria-label="Search games"></section><main><h2>All games · 5</h2><div class="games" id="games"></div><section class="help"><h2>How to play</h2><p>Download a game, open your Downloads folder, and open the HTML file in Chrome. Some games require internet access and WebGL.</p></section></main><footer>BSG Games · Free Gaming Store</footer><script>const games=[["Jet A 6", "Jet-A-6.html", "✈️", "Flight", "Explore a 3D world and complete flying missions.", "#284b76"], ["Wildwater Fishing", "wildwater.html", "🎣", "Simulation", "Catch fish and upgrade your fishing equipment.", "#126e77"], ["Last Light: Survival", "last-light.html", "🌲", "Survival", "Gather resources, craft tools and survive the night.", "#355c3c"], ["Blaster Workshop", "blaster-workshop.html", "🕹️", "Arcade", "Build toy blasters, pop balloons and expand your workshop.", "#9a4b80"], ["Scrapwake: Battleship Kestrel", "scrapwake.html", "🚢", "Adventure", "Explore the sea aboard the Kestrel.", "#285477"]];const root='https://raw.githubusercontent.com/bro25gay/BSGgames.github.io/main/';const grid=document.getElementById('games');for(const [name,file,emoji,genre,desc,color] of games){const card=document.createElement('article');card.className='game';card.dataset.search=(name+' '+genre).toLowerCase();card.innerHTML=`<div class="cover" style="--accent:${color}">${emoji}</div><div class="info"><span class="tag">FREE · ${genre}</span><h2>${name}</h2><p>${desc}</p><button>⬇ Download Game — FREE</button></div>`;card.querySelector('button').onclick=e=>download(file,e.currentTarget);grid.append(card)}document.getElementById('search').oninput=e=>{for(const card of grid.children)card.style.display=card.dataset.search.includes(e.target.value.toLowerCase())?'':'none'};async function download(file,button){button.disabled=true;button.textContent='Downloading...';try{let r=await fetch(root+encodeURIComponent(file));if(!r.ok)throw Error('HTTP '+r.status);let u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'application/octet-stream'}));let a=document.createElement('a');a.href=u;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);button.textContent='Download started!'}catch(e){button.textContent='Download failed — retry';alert('Download failed: '+e.message)}finally{setTimeout(()=>{button.disabled=false;button.textContent='⬇ Download Game — FREE'},2500)}}</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSG Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:white;font:16px Arial,sans-serif}
+header{padding:24px 6%;background:#10131e;font-size:28px;font-weight:bold}
+header span{color:#9865ff}
+.hero{text-align:center;padding:60px 20px;background:radial-gradient(ellipse at top,#30205c,#090b12 75%)}
+h1{font-size:clamp(32px,6vw,52px);margin:0}
+p{color:#a8adbf;line-height:1.6}
+input{width:min(450px,90%);padding:16px;background:#171b29;border:1px solid #34394c;border-radius:12px;color:white;font:inherit}
+main{max-width:1150px;margin:auto;padding:24px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.game{background:#141824;border:1px solid #2b3040;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.game:hover{border-color:#9865ff;transform:translateY(-4px)}
+.game{transition:.2s}
+.cover{height:200px;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,var(--accent),#10131e)}
+.info{padding:22px;flex:1;display:flex;flex-direction:column}
+.info h2{margin:12px 0 0}
+.info p{flex:1}
+.tag{color:#72f0a4;font-size:12px;font-weight:bold}
+.download{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#7542ff,#a35cff);color:white;border-radius:10px;padding:16px;font-weight:bold}
+.download:hover{filter:brightness(1.2)}
+footer{text-align:center;color:#a8adbf;padding:35px}
+.help{margin-top:35px;padding:20px;background:#141824;border-radius:14px}
+</style>
+</head>
+<body>
+
+<header>BSG <span>GAMES</span></header>
+
+<section class="hero">
+<h1>Your Next Adventure.</h1>
+<p>Discover and download free games.</p>
+<input id="search" placeholder="Search games..." aria-label="Search games">
+</section>
+
+<main>
+<h2>All games · 5</h2>
+<div class="games" id="games"></div>
+
+<section class="help">
+<h2>How to play</h2>
+<p>Download a game, open your Downloads folder, and open the HTML file in Chrome. Some games require internet access and WebGL.</p>
+</section>
+</main>
+
+<footer>BSG Games · Free Gaming Store</footer>
+
+<script>
+const games = [
+[
+"GTA 6 (Unofficial)",
+"GPT-4 (3).html",
+"🏎️",
+"Open World",
+"Explore Meridian Bay in an original open-world driving game. Not affiliated with Rockstar Games.",
+"#a04c32"
+],
+[
+"Wildwater Fishing",
+"wildwater.html",
+"🎣",
+"Simulation",
+"Catch fish and upgrade your fishing equipment.",
+"#126e77"
+],
+[
+"Last Light: Survival",
+"last-light.html",
+"🌲",
+"Simulation",
+"Gather resources, craft tools and experience a survival simulation.",
+"#355c3c"
+],
+[
+"Blaster Workshop",
+"blaster-workshop.html",
+"🕹️",
+"Arcade",
+"Build toy blasters, pop balloons and expand your workshop.",
+"#9a4b80"
+],
+[
+"Scrapwake: Battleship Kestrel",
+"scrapwake.html",
+"🚢",
+"Adventure",
+"Explore the sea aboard the Kestrel.",
+"#285477"
+]
+];
+
+const grid = document.getElementById("games");
+
+for(const [name,file,emoji,genre,desc,color] of games){
+const card = document.createElement("article");
+card.className = "game";
+card.dataset.search = (name+" "+genre).toLowerCase();
+
+card.innerHTML = `
+<div class="cover" style="--accent:${color}">${emoji}</div>
+<div class="info">
+<span class="tag">FREE · ${genre}</span>
+<h2>${name}</h2>
+<p>${desc}</p>
+<a class="download" href="${encodeURIComponent(file)}" download="${file}">⬇ Download Game — FREE</a>
+</div>
+`;
+
+grid.appendChild(card);
+}
+
+document.getElementById("search").oninput = e => {
+for(const card of grid.children){
+card.style.display = card.dataset.search.includes(
+e.target.value.toLowerCase()
+) ? "" : "none";
+}
+};
+</script>
+
+</body>
+</html>
