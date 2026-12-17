@@ -7,7 +7,7 @@
 <title>BSG Games</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:#08090b;color:white;font:16px Arial,sans-serif}
 nav{
 position:fixed;z-index:10;top:18px;left:50%;
@@ -16,7 +16,8 @@ display:flex;align-items:center;gap:22px;
 padding:8px 12px 8px 18px;
 border:1px solid #ffffff30;border-radius:50px;
 background:#17191dcc;backdrop-filter:blur(20px);
-white-space:nowrap
+white-space:nowrap;
+box-shadow:0 8px 35px #0008
 }
 a{color:inherit;text-decoration:none}
 nav a{font-size:13px;font-weight:bold}
@@ -29,20 +30,33 @@ border-radius:40px;padding:14px 24px;
 font-weight:bold;color:white;
 transition:.25s
 }
-.btn:hover{filter:brightness(1.3);transform:scale(1.03)}
+.btn:hover{
+filter:brightness(1.3);
+transform:scale(1.04);
+box-shadow:0 0 40px #247dff80
+}
 .hero{
 height:100svh;min-height:560px;
 position:relative;display:grid;
 place-items:center;text-align:center;overflow:hidden
 }
-canvas{position:absolute;inset:0;width:100%;height:100%}
+canvas{
+position:absolute;inset:0;
+width:100%;height:100%
+}
 .hero:after{
 content:'';position:absolute;inset:0;
-background:linear-gradient(transparent 60%,#08090b)
+background:linear-gradient(transparent 60%,#08090b);
+pointer-events:none
 }
-.hero-content{z-index:1;position:relative;padding:20px}
+.hero-content{
+z-index:1;position:relative;padding:20px;
+pointer-events:none
+}
+.hero-content a{pointer-events:auto}
 .eyebrow{
-font:12px monospace;letter-spacing:5px;color:#94b9f0
+font:12px monospace;letter-spacing:5px;
+color:#94b9f0
 }
 h1{
 font-size:clamp(65px,14vw,190px);
@@ -53,7 +67,12 @@ font-weight:900
 p{color:#a7afbd;line-height:1.7}
 .down{
 position:absolute;bottom:30px;
-z-index:2;color:#72baff;font-size:30px
+z-index:2;color:#72baff;font-size:30px;
+animation:bounce 2s infinite
+}
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(10px)}
 }
 main{max-width:1200px;margin:auto;padding:80px 24px}
 h2{
@@ -79,7 +98,9 @@ border:1px solid #252b35;background:#101217;
 border-radius:22px;overflow:hidden;transition:.25s
 }
 .game:hover{
-transform:translateY(-5px);border-color:#568cff
+transform:translateY(-5px);
+border-color:#568cff;
+box-shadow:0 10px 40px #1765d920
 }
 .art{
 height:230px;display:grid;place-items:center;
@@ -91,7 +112,9 @@ content:'';position:absolute;inset:0;
 background:repeating-linear-gradient(0deg,transparent 0 3px,#0002 4px)
 }
 .info{padding:24px}
-.tag{font:12px monospace;letter-spacing:2px;color:#7bb8ff}
+.tag{
+font:12px monospace;letter-spacing:2px;color:#7bb8ff
+}
 .info h3{font-size:25px;margin:12px 0}
 .info p{min-height:80px}
 .info .btn{width:100%;text-align:center}
@@ -105,12 +128,17 @@ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
 gap:20px
 }
 .steps article{
-padding:25px;background:#101217;border-radius:18px
+padding:25px;background:#101217;
+border:1px solid #252b35;border-radius:18px
 }
 .steps b{color:#7bb8ff;font-size:28px}
 footer{
 text-align:center;padding:45px;color:#8b94a5;
 border-top:1px solid #252b35
+}
+.hint{
+font:10px monospace;letter-spacing:3px;
+color:#7090ba;margin-top:22px
 }
 @media(max-width:520px){
 nav{gap:12px}
@@ -119,7 +147,8 @@ nav .btn{padding:10px 13px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.game{transition:none}
+.game,.btn{transition:none}
+.down{animation:none}
 }
 </style>
 </head>
@@ -134,6 +163,7 @@ html{scroll-behavior:auto}
 </nav>
 
 <section class="hero" id="home">
+
 <canvas id="particles" aria-hidden="true"></canvas>
 
 <div class="hero-content">
@@ -141,9 +171,11 @@ html{scroll-behavior:auto}
 <h1>BSG<br>GAMES</h1>
 <p>Five worlds. Endless possibilities. Free to download.</p>
 <a class="btn" href="#games">Explore our games</a>
+<div class="hint">MOVE YOUR CURSOR TO INTERACT</div>
 </div>
 
 <a class="down" href="#games" aria-label="Scroll to games">⌄</a>
+
 </section>
 
 <main>
@@ -176,6 +208,7 @@ html{scroll-behavior:auto}
 <h2>Ready to play?</h2>
 
 <div class="steps">
+
 <article>
 <b>01</b>
 <h3>Choose a game</h3>
@@ -193,9 +226,9 @@ html{scroll-behavior:auto}
 <h3>Launch</h3>
 <p>Open the downloaded file in Chrome. Some games need internet access and WebGL.</p>
 </article>
+
 </div>
 </section>
-
 </main>
 
 <footer>
@@ -250,6 +283,7 @@ const games = [
 const grid = document.querySelector("#grid");
 
 function render(){
+
 let q = document.querySelector("#search").value.toLowerCase();
 let g = document.querySelector("#genre").value;
 
@@ -279,54 +313,195 @@ document.querySelector("#search").oninput=render;
 document.querySelector("#genre").onchange=render;
 render();
 
+// INTERACTIVE PARTICLE ENGINE
+
 const canvas = document.querySelector("#particles");
 const ctx = canvas.getContext("2d");
+const hero = document.querySelector(".hero");
 
-let w,h;
+let w,h,t=0;
+let visible=true;
+
+const reducedMotion = matchMedia(
+"(prefers-reduced-motion: reduce)"
+).matches;
+
+const mouse = {
+x:-9999,
+y:-9999,
+active:false
+};
 
 function resize(){
-w=canvas.width=canvas.clientWidth;
-h=canvas.height=canvas.clientHeight;
+w=canvas.clientWidth;
+h=canvas.clientHeight;
+
+const dpr=Math.min(devicePixelRatio||1,2);
+
+canvas.width=w*dpr;
+canvas.height=h*dpr;
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 
 resize();
 addEventListener("resize",resize);
 
-const dots = Array.from({length:5500},()=>[
-Math.random()*Math.PI*2,
-Math.acos(2*Math.random()-1),
-Math.random()
-]);
+hero.addEventListener("pointermove",e=>{
+const rect=canvas.getBoundingClientRect();
 
-let t=0;
+mouse.x=e.clientX-rect.left;
+mouse.y=e.clientY-rect.top;
+mouse.active=true;
+});
+
+hero.addEventListener("pointerleave",()=>{
+mouse.active=false;
+});
+
+hero.addEventListener("pointercancel",()=>{
+mouse.active=false;
+});
+
+hero.addEventListener("pointerup",e=>{
+if(e.pointerType==="touch"){
+mouse.active=false;
+}
+});
+
+const count=innerWidth<600?3500:8500;
+
+const dots=Array.from({length:count},()=>({
+a:Math.random()*Math.PI*2,
+b:Math.acos(2*Math.random()-1),
+k:Math.random(),
+ox:0,
+oy:0,
+vx:0,
+vy:0
+}));
+
+// Click to create a particle shockwave.
+
+hero.addEventListener("pointerdown",e=>{
+
+if(e.target.closest("a")||reducedMotion)return;
+
+const rect=canvas.getBoundingClientRect();
+const mx=e.clientX-rect.left;
+const my=e.clientY-rect.top;
+
+for(const p of dots){
+
+if(p.px===undefined)continue;
+
+let dx=p.px+p.ox-mx;
+let dy=p.py+p.oy-my;
+let dist=Math.hypot(dx,dy);
+
+if(dist<300){
+
+let force=(1-dist/300)*45;
+
+p.vx+=dx/Math.max(dist,1)*force;
+p.vy+=dy/Math.max(dist,1)*force;
+
+}
+
+}
+
+});
+
+new IntersectionObserver(entries=>{
+visible=entries[0].isIntersecting;
+}).observe(hero);
 
 function frame(){
+
+requestAnimationFrame(frame);
+
+if(!visible)return;
+
 ctx.clearRect(0,0,w,h);
 
-let r=Math.min(w,h)*.39;
+const r=Math.min(w,h)*.39;
+const radius=180;
 
-for(const [a,b,k] of dots){
+for(const p of dots){
 
-let x=Math.sin(b)*Math.cos(a+t);
-let z=Math.sin(b)*Math.sin(a+t);
-let y=Math.cos(b);
+let x=Math.sin(p.b)*Math.cos(p.a+t);
+let z=Math.sin(p.b)*Math.sin(p.a+t);
+let y=Math.cos(p.b);
 
 let scale=1/(1.6-z*.45);
-let wave=1+.13*Math.sin(a*5+b*8+t*2);
+
+let wave=1+.13*Math.sin(
+p.a*5+p.b*8+t*2
+);
 
 let px=w/2+x*r*scale*wave*1.6;
 let py=h/2+y*r*scale*wave*1.6;
 
-ctx.fillStyle=`rgba(${k>.85?"180,220,255":"36,110,255"},${.15+.65*(z+1)/2})`;
+p.px=px;
+p.py=py;
 
-ctx.fillRect(px,py,k>.9?2:1.2,k>.9?2:1.2);
+let dx=px+p.ox-mouse.x;
+let dy=py+p.oy-mouse.y;
+let distance=Math.hypot(dx,dy);
+
+// Repel particles away from the cursor.
+
+if(mouse.active && distance<radius && !reducedMotion){
+
+let force=Math.pow(1-distance/radius,1.4)*16;
+
+p.vx+=dx/Math.max(distance,1)*force;
+p.vy+=dy/Math.max(distance,1)*force;
+
 }
 
-t+=.004;
+// Spring physics: return to original position.
 
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-requestAnimationFrame(frame);
+p.vx-=p.ox*.018;
+p.vy-=p.oy*.018;
+
+// Friction and momentum.
+
+p.vx*=.91;
+p.vy*=.91;
+
+p.ox+=p.vx;
+p.oy+=p.vy;
+
+let displacement=Math.hypot(p.ox,p.oy);
+
+let alpha=.15+.7*(z+1)/2;
+
+let color;
+
+if(displacement>45){
+color="130,200,255";
+}else if(p.k>.88){
+color="210,235,255";
+}else{
+color="36,110,255";
 }
+
+ctx.fillStyle=`rgba(${color},${alpha})`;
+
+let size=p.k>.9?2:1.15;
+
+ctx.fillRect(
+px+p.ox,
+py+p.oy,
+size,
+size
+);
+
+}
+
+if(!reducedMotion)t+=.004;
+
 }
 
 frame();
