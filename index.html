@@ -3,127 +3,334 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BSG Games</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font:16px Arial,sans-serif}
-header{padding:24px 6%;background:#10131e;font-size:28px;font-weight:bold}
-header span{color:#9865ff}
-.hero{text-align:center;padding:60px 20px;background:radial-gradient(ellipse at top,#30205c,#090b12 75%)}
-h1{font-size:clamp(32px,6vw,52px);margin:0}
-p{color:#a8adbf;line-height:1.6}
-input{width:min(450px,90%);padding:16px;background:#171b29;border:1px solid #34394c;border-radius:12px;color:white;font:inherit}
-main{max-width:1150px;margin:auto;padding:24px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.game{background:#141824;border:1px solid #2b3040;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.game:hover{border-color:#9865ff;transform:translateY(-4px)}
-.game{transition:.2s}
-.cover{height:200px;display:grid;place-items:center;font-size:76px;background:linear-gradient(135deg,var(--accent),#10131e)}
-.info{padding:22px;flex:1;display:flex;flex-direction:column}
-.info h2{margin:12px 0 0}
-.info p{flex:1}
-.tag{color:#72f0a4;font-size:12px;font-weight:bold}
-.download{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#7542ff,#a35cff);color:white;border-radius:10px;padding:16px;font-weight:bold}
-.download:hover{filter:brightness(1.2)}
-footer{text-align:center;color:#a8adbf;padding:35px}
-.help{margin-top:35px;padding:20px;background:#141824;border-radius:14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:#08090b;color:white;font:16px Arial,sans-serif}
+nav{
+position:fixed;z-index:10;top:18px;left:50%;
+transform:translateX(-50%);
+display:flex;align-items:center;gap:22px;
+padding:8px 12px 8px 18px;
+border:1px solid #ffffff30;border-radius:50px;
+background:#17191dcc;backdrop-filter:blur(20px);
+white-space:nowrap
+}
+a{color:inherit;text-decoration:none}
+nav a{font-size:13px;font-weight:bold}
+nav strong{color:#68aaff}
+.btn{
+display:inline-block;
+background:linear-gradient(#64b4ff,#1765d9);
+box-shadow:0 0 25px #247dff45;
+border-radius:40px;padding:14px 24px;
+font-weight:bold;color:white;
+transition:.25s
+}
+.btn:hover{filter:brightness(1.3);transform:scale(1.03)}
+.hero{
+height:100svh;min-height:560px;
+position:relative;display:grid;
+place-items:center;text-align:center;overflow:hidden
+}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{
+content:'';position:absolute;inset:0;
+background:linear-gradient(transparent 60%,#08090b)
+}
+.hero-content{z-index:1;position:relative;padding:20px}
+.eyebrow{
+font:12px monospace;letter-spacing:5px;color:#94b9f0
+}
+h1{
+font-size:clamp(65px,14vw,190px);
+letter-spacing:-.09em;line-height:.85;
+margin:30px 0;text-shadow:0 0 60px #000;
+font-weight:900
+}
+p{color:#a7afbd;line-height:1.7}
+.down{
+position:absolute;bottom:30px;
+z-index:2;color:#72baff;font-size:30px
+}
+main{max-width:1200px;margin:auto;padding:80px 24px}
+h2{
+font-size:clamp(34px,6vw,64px);
+letter-spacing:-.05em;margin:12px 0 25px
+}
+.tools{
+display:flex;gap:10px;
+flex-wrap:wrap;margin-bottom:30px
+}
+input,select{
+background:#12151b;border:1px solid #303743;
+color:white;padding:14px;border-radius:12px;font:inherit
+}
+input{flex:1;min-width:180px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:20px
+}
+.game{
+border:1px solid #252b35;background:#101217;
+border-radius:22px;overflow:hidden;transition:.25s
+}
+.game:hover{
+transform:translateY(-5px);border-color:#568cff
+}
+.art{
+height:230px;display:grid;place-items:center;
+background:radial-gradient(ellipse,var(--c),#101217 75%);
+font-size:80px;position:relative
+}
+.art:after{
+content:'';position:absolute;inset:0;
+background:repeating-linear-gradient(0deg,transparent 0 3px,#0002 4px)
+}
+.info{padding:24px}
+.tag{font:12px monospace;letter-spacing:2px;color:#7bb8ff}
+.info h3{font-size:25px;margin:12px 0}
+.info p{min-height:80px}
+.info .btn{width:100%;text-align:center}
+.section{
+padding:80px 0;border-top:1px solid #252b35;
+margin-top:80px
+}
+.steps{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px
+}
+.steps article{
+padding:25px;background:#101217;border-radius:18px
+}
+.steps b{color:#7bb8ff;font-size:28px}
+footer{
+text-align:center;padding:45px;color:#8b94a5;
+border-top:1px solid #252b35
+}
+@media(max-width:520px){
+nav{gap:12px}
+nav a{font-size:11px}
+nav .btn{padding:10px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.game{transition:none}
+}
 </style>
 </head>
 <body>
 
-<header>BSG <span>GAMES</span></header>
+<nav>
+<strong>BSG</strong>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#about">About</a>
+<a class="btn" href="#games">Get games</a>
+</nav>
 
-<section class="hero">
-<h1>Your Next Adventure.</h1>
-<p>Discover and download free games.</p>
-<input id="search" placeholder="Search games..." aria-label="Search games">
+<section class="hero" id="home">
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<div class="hero-content">
+<div class="eyebrow">INDEPENDENT GAMING STUDIO</div>
+<h1>BSG<br>GAMES</h1>
+<p>Five worlds. Endless possibilities. Free to download.</p>
+<a class="btn" href="#games">Explore our games</a>
+</div>
+
+<a class="down" href="#games" aria-label="Scroll to games">⌄</a>
 </section>
 
 <main>
-<h2>All games · 5</h2>
-<div class="games" id="games"></div>
 
-<section class="help">
-<h2>How to play</h2>
-<p>Download a game, open your Downloads folder, and open the HTML file in Chrome. Some games require internet access and WebGL.</p>
+<section id="games">
+<div class="eyebrow">THE COLLECTION / 01</div>
+<h2>Find your next adventure.</h2>
+
+<div class="tools">
+<input id="search" placeholder="Search games" aria-label="Search games">
+<select id="genre" aria-label="Filter by genre">
+<option>All genres</option>
+<option>Open World</option>
+<option>Simulation</option>
+<option>Arcade</option>
+<option>Adventure</option>
+</select>
+</div>
+
+<div class="grid" id="grid"></div>
+<p id="empty" hidden>No matching games.</p>
 </section>
+
+<section class="section" id="about">
+<div class="eyebrow">ABOUT / 02</div>
+<h2>Built for play.</h2>
+
+<p>BSG Games brings together original browser games, from open-world driving to fishing and survival simulations.</p>
+
+<h2>Ready to play?</h2>
+
+<div class="steps">
+<article>
+<b>01</b>
+<h3>Choose a game</h3>
+<p>Explore the collection above.</p>
+</article>
+
+<article>
+<b>02</b>
+<h3>Download</h3>
+<p>Save the HTML game to your computer.</p>
+</article>
+
+<article>
+<b>03</b>
+<h3>Launch</h3>
+<p>Open the downloaded file in Chrome. Some games need internet access and WebGL.</p>
+</article>
+</div>
+</section>
+
 </main>
 
-<footer>BSG Games · Free Gaming Store</footer>
+<footer>
+BSG GAMES · Independent games · Free downloads
+</footer>
 
 <script>
+
 const games = [
 [
 "GTA 6 (Unofficial)",
 "GPT-4 (3).html",
-"🏎️",
 "Open World",
 "Explore Meridian Bay in an original open-world driving game. Not affiliated with Rockstar Games.",
-"#a04c32"
+"🏎️",
+"#275fbc"
 ],
 [
 "Wildwater Fishing",
 "wildwater.html",
-"🎣",
 "Simulation",
 "Catch fish and upgrade your fishing equipment.",
+"🎣",
 "#126e77"
 ],
 [
 "Last Light: Survival",
 "last-light.html",
-"🌲",
 "Simulation",
 "Gather resources, craft tools and experience a survival simulation.",
+"🌲",
 "#355c3c"
 ],
 [
 "Blaster Workshop",
 "blaster-workshop.html",
-"🕹️",
 "Arcade",
 "Build toy blasters, pop balloons and expand your workshop.",
-"#9a4b80"
+"🕹️",
+"#85449e"
 ],
 [
 "Scrapwake: Battleship Kestrel",
 "scrapwake.html",
-"🚢",
 "Adventure",
 "Explore the sea aboard the Kestrel.",
+"🚢",
 "#285477"
 ]
 ];
 
-const grid = document.getElementById("games");
+const grid = document.querySelector("#grid");
 
-for(const [name,file,emoji,genre,desc,color] of games){
-const card = document.createElement("article");
-card.className = "game";
-card.dataset.search = (name+" "+genre).toLowerCase();
+function render(){
+let q = document.querySelector("#search").value.toLowerCase();
+let g = document.querySelector("#genre").value;
 
-card.innerHTML = `
-<div class="cover" style="--accent:${color}">${emoji}</div>
+let shown = games.filter(x =>
+(x[0]+" "+x[2]).toLowerCase().includes(q)
+&& (g==="All genres" || g===x[2])
+);
+
+grid.innerHTML = shown.map(([n,f,g,d,e,c])=>`
+<article class="game">
+<div class="art" style="--c:${c}">${e}</div>
 <div class="info">
-<span class="tag">FREE · ${genre}</span>
-<h2>${name}</h2>
-<p>${desc}</p>
-<a class="download" href="${encodeURIComponent(file)}" download="${file}">⬇ Download Game — FREE</a>
+<span class="tag">FREE / ${g}</span>
+<h3>${n}</h3>
+<p>${d}</p>
+<a class="btn" href="${encodeURIComponent(f)}" download="${f}">
+Download game ↓
+</a>
 </div>
-`;
+</article>
+`).join("");
 
-grid.appendChild(card);
+document.querySelector("#empty").hidden = shown.length>0;
 }
 
-document.getElementById("search").oninput = e => {
-for(const card of grid.children){
-card.style.display = card.dataset.search.includes(
-e.target.value.toLowerCase()
-) ? "" : "none";
+document.querySelector("#search").oninput=render;
+document.querySelector("#genre").onchange=render;
+render();
+
+const canvas = document.querySelector("#particles");
+const ctx = canvas.getContext("2d");
+
+let w,h;
+
+function resize(){
+w=canvas.width=canvas.clientWidth;
+h=canvas.height=canvas.clientHeight;
 }
-};
+
+resize();
+addEventListener("resize",resize);
+
+const dots = Array.from({length:5500},()=>[
+Math.random()*Math.PI*2,
+Math.acos(2*Math.random()-1),
+Math.random()
+]);
+
+let t=0;
+
+function frame(){
+ctx.clearRect(0,0,w,h);
+
+let r=Math.min(w,h)*.39;
+
+for(const [a,b,k] of dots){
+
+let x=Math.sin(b)*Math.cos(a+t);
+let z=Math.sin(b)*Math.sin(a+t);
+let y=Math.cos(b);
+
+let scale=1/(1.6-z*.45);
+let wave=1+.13*Math.sin(a*5+b*8+t*2);
+
+let px=w/2+x*r*scale*wave*1.6;
+let py=h/2+y*r*scale*wave*1.6;
+
+ctx.fillStyle=`rgba(${k>.85?"180,220,255":"36,110,255"},${.15+.65*(z+1)/2})`;
+
+ctx.fillRect(px,py,k>.9?2:1.2,k>.9?2:1.2);
+}
+
+t+=.004;
+
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+requestAnimationFrame(frame);
+}
+}
+
+frame();
+
 </script>
-
 </body>
 </html>
