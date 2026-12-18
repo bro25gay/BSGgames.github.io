@@ -1,88 +1,185 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BSG Games</title>
+<title>BSG Games | Official Website</title>
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:#08090b;color:white;font:16px Arial,sans-serif}
-
-nav{
-position:fixed;z-index:10;top:18px;left:50%;
-transform:translateX(-50%);
-display:flex;align-items:center;gap:22px;
-padding:8px 12px 8px 18px;
-border:1px solid #ffffff30;border-radius:50px;
-background:#17191dcc;backdrop-filter:blur(20px);
-white-space:nowrap;
-box-shadow:0 8px 35px #0008
+*{
+box-sizing:border-box;
 }
 
-a{color:inherit;text-decoration:none}
-nav a{font-size:13px;font-weight:bold}
-nav strong{color:#68aaff}
+html{
+scroll-behavior:smooth;
+scroll-padding-top:100px;
+}
+
+body{
+margin:0;
+background:#08090b;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+button{
+cursor:pointer;
+font:inherit;
+border:none;
+}
+
+button:disabled{
+opacity:.55;
+cursor:wait;
+}
+
+[hidden]{
+display:none!important;
+}
+
+/* NAVIGATION */
+
+nav{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+z-index:100;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+padding:10px 18px;
+border:1px solid #ffffff25;
+border-radius:50px;
+background:#17191dcc;
+backdrop-filter:blur(25px);
+box-shadow:0 8px 35px #0008;
+white-space:nowrap;
+}
+
+nav strong{
+color:#68aaff;
+font-size:21px;
+font-weight:900;
+}
+
+nav a,nav button{
+font-size:14px;
+font-weight:bold;
+color:white;
+background:transparent;
+transition:.25s;
+padding:5px;
+}
+
+nav a:hover,nav button:hover{
+color:#68aaff;
+}
 
 .btn{
 display:inline-block;
 background:linear-gradient(#64b4ff,#1765d9);
-box-shadow:0 0 25px #247dff45;
-border-radius:40px;padding:14px 24px;
-font-weight:bold;color:white;
-transition:.25s
+box-shadow:0 0 25px #247dff40;
+border-radius:40px;
+padding:14px 24px;
+font-weight:bold;
+text-align:center;
+color:white;
+transition:.25s;
 }
 
 .btn:hover{
-filter:brightness(1.3);
+filter:brightness(1.2);
 transform:scale(1.04);
-box-shadow:0 0 40px #247dff80
+box-shadow:0 0 40px #247dff80;
 }
+
+#accountBtn{
+background:#216cdb;
+border-radius:30px;
+padding:12px 18px;
+}
+
+/* HERO */
 
 .hero{
-height:100svh;min-height:560px;
-position:relative;display:grid;
-place-items:center;text-align:center;overflow:hidden
+height:100svh;
+min-height:600px;
+position:relative;
+display:grid;
+place-items:center;
+text-align:center;
+overflow:hidden;
 }
 
-canvas{
-position:absolute;inset:0;
-width:100%;height:100%
+#particles{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
 }
 
 .hero:after{
-content:'';position:absolute;inset:0;
-background:linear-gradient(transparent 60%,#08090b);
-pointer-events:none
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+transparent 60%,#08090b
+);
+pointer-events:none;
 }
 
 .hero-content{
-z-index:1;position:relative;padding:20px;
-pointer-events:none
+z-index:1;
+position:relative;
+padding:20px;
+pointer-events:none;
 }
 
-.hero-content a{pointer-events:auto}
+.hero-content a{
+pointer-events:auto;
+}
 
 .eyebrow{
-font:12px monospace;letter-spacing:5px;
-color:#94b9f0
+font:12px monospace;
+letter-spacing:5px;
+color:#94b9f0;
 }
 
 h1{
 font-size:clamp(65px,14vw,190px);
-letter-spacing:-.09em;line-height:.85;
-margin:30px 0;text-shadow:0 0 60px #000;
-font-weight:900
+letter-spacing:-.09em;
+line-height:.85;
+margin:30px 0;
+text-shadow:0 0 60px #000;
+font-weight:900;
 }
 
-p{color:#a7afbd;line-height:1.7}
+p{
+color:#a7afbd;
+line-height:1.7;
+}
+
+.hint{
+font:11px monospace;
+letter-spacing:3px;
+color:#7090ba;
+margin-top:24px;
+}
 
 .down{
-position:absolute;bottom:30px;
-z-index:2;color:#72baff;font-size:30px;
-animation:bounce 2s infinite
+position:absolute;
+bottom:30px;
+z-index:2;
+color:#72baff;
+font-size:32px;
+animation:bounce 2s infinite;
 }
 
 @keyframes bounce{
@@ -93,33 +190,145 @@ animation:bounce 2s infinite
 main{
 max-width:1200px;
 margin:auto;
-padding:80px 24px
+padding:60px 24px;
 }
 
 h2{
-font-size:clamp(34px,6vw,64px);
+font-size:clamp(32px,5vw,60px);
 letter-spacing:-.05em;
-margin:12px 0 25px
+margin:15px 0 25px;
 }
 
+/* COUNTDOWN */
+
+#release{
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(
+ellipse at top right,
+#193e7b,
+transparent 65%
+),
+linear-gradient(135deg,#101928,#0b101b);
+border:1px solid #35527f;
+border-radius:28px;
+padding:clamp(20px,5vw,58px);
+margin-bottom:85px;
+box-shadow:0 0 70px #1765d915;
+}
+
+.releaseBadge{
+display:inline-block;
+background:#258aff20;
+color:#87c3ff;
+border:1px solid #258aff50;
+padding:8px 15px;
+border-radius:30px;
+font-size:12px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+#release h2{
+font-size:clamp(35px,6vw,76px);
+margin-bottom:10px;
+}
+
+#release p{
+max-width:650px;
+}
+
+#timer{
+display:flex;
+gap:14px;
+margin:32px 0;
+}
+
+.timeBox{
+width:115px;
+max-width:23%;
+background:#060b1680;
+border:1px solid #ffffff18;
+border-radius:18px;
+padding:20px 5px;
+text-align:center;
+}
+
+.timeBox b{
+display:block;
+font-size:clamp(25px,5vw,52px);
+font-family:monospace;
+color:white;
+text-shadow:0 0 20px #258aff65;
+}
+
+.timeBox span{
+display:block;
+font-size:12px;
+color:#9eb8dc;
+margin-top:8px;
+letter-spacing:1px;
+}
+
+.releaseButtons{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.gold{
+background:linear-gradient(135deg,#ffe18a,#f7a928);
+color:#281900;
+box-shadow:0 0 30px #ffc40030;
+}
+
+.secondary{
+background:#ffffff0d;
+border:1px solid #ffffff30;
+box-shadow:none;
+}
+
+.success{
+color:#63efab!important;
+}
+
+.error{
+color:#ff8290!important;
+}
+
+/* GAME COLLECTION */
+
 .tools{
-display:flex;gap:10px;
-flex-wrap:wrap;margin-bottom:30px
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:30px;
 }
 
 input,select{
 background:#12151b;
 border:1px solid #303743;
-color:white;padding:14px;
-border-radius:12px;font:inherit
+color:white;
+padding:15px;
+border-radius:12px;
+font:inherit;
 }
 
-input{flex:1;min-width:180px}
+input:focus,select:focus{
+outline:2px solid #358cff;
+}
+
+#search{
+flex:1;
+min-width:160px;
+}
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-gap:20px
+grid-template-columns:
+repeat(auto-fit,minmax(min(270px,100%),1fr));
+gap:22px;
 }
 
 .game{
@@ -127,158 +336,661 @@ border:1px solid #252b35;
 background:#101217;
 border-radius:22px;
 overflow:hidden;
-transition:.25s
+transition:.25s;
+display:flex;
+flex-direction:column;
 }
 
 .game:hover{
-transform:translateY(-5px);
+transform:translateY(-6px);
 border-color:#568cff;
-box-shadow:0 10px 40px #1765d920
+box-shadow:0 10px 40px #1765d930;
 }
 
 .art{
 height:230px;
 display:grid;
 place-items:center;
-background:radial-gradient(ellipse,var(--c),#101217 75%);
+background:radial-gradient(
+ellipse,var(--c),#101217 75%
+);
 font-size:80px;
-position:relative
+position:relative;
+overflow:hidden;
 }
 
 .art:after{
-content:'';
-position:absolute;inset:0;
-background:repeating-linear-gradient(0deg,transparent 0 3px,#0002 4px)
-}
-
-.new{
+content:"";
 position:absolute;
-top:16px;left:16px;
-background:#247dff;
-color:white;
-font:bold 11px Arial;
-letter-spacing:2px;
-padding:8px 14px;
-border-radius:20px;
-z-index:2;
-box-shadow:0 0 20px #247dff80
+inset:0;
+background:repeating-linear-gradient(
+0deg,transparent 0 3px,#0002 4px
+);
 }
 
-.info{padding:24px}
+.artIcon{
+transition:.4s;
+}
+
+.game:hover .artIcon{
+transform:scale(1.15);
+}
+
+.lockBadge{
+position:absolute;
+top:15px;
+right:15px;
+background:#08090bdd;
+padding:9px 13px;
+border-radius:20px;
+color:#ffcf67;
+font-size:12px;
+font-weight:bold;
+z-index:2;
+}
+
+.info{
+padding:24px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
 
 .tag{
 font:12px monospace;
 letter-spacing:2px;
-color:#7bb8ff
+color:#7bb8ff;
 }
 
 .info h3{
 font-size:25px;
-margin:12px 0
+margin:12px 0;
 }
 
-.info p{min-height:80px}
-.info .btn{width:100%;text-align:center}
+.info p{
+min-height:78px;
+flex:1;
+}
+
+.info .btn{
+width:100%;
+}
+
+.lockedBtn{
+background:#252c38;
+color:#ffcf67;
+border:1px solid #ffcf6730;
+box-shadow:none;
+}
 
 .section{
 padding:80px 0;
 border-top:1px solid #252b35;
-margin-top:80px
+margin-top:80px;
 }
+
+/* STORE */
+
+.storeGrid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(min(270px,100%),1fr));
+gap:22px;
+}
+
+.storeItem{
+display:flex;
+flex-direction:column;
+padding:30px;
+border:1px solid #344968;
+border-radius:24px;
+background:
+radial-gradient(
+ellipse at top right,
+#1b4280,
+transparent 70%
+),#101722;
+transition:.3s;
+}
+
+.storeItem:hover{
+transform:translateY(-5px);
+border-color:#68aaff;
+box-shadow:0 0 40px #258aff25;
+}
+
+.deluxe{
+background:
+radial-gradient(
+ellipse at top right,
+#66461c,
+transparent 70%
+),#17140f;
+border-color:#765b28;
+}
+
+.deluxe:hover{
+border-color:#ffce63;
+box-shadow:0 0 40px #ffce6320;
+}
+
+.storeIcon{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.storeItem h3{
+font-size:28px;
+margin:12px 0;
+}
+
+.storeItem p{
+flex:1;
+}
+
+.contact{
+overflow-wrap:anywhere;
+}
+
+/* PANELS */
+
+dialog{
+background:#10141df5;
+color:white;
+border:1px solid #ffffff25;
+border-radius:25px;
+padding:30px;
+width:min(440px,92vw);
+max-height:90vh;
+box-shadow:0 0 80px #126aff30;
+backdrop-filter:blur(30px);
+animation:openPanel .25s ease;
+}
+
+dialog::backdrop{
+background:#000000bb;
+backdrop-filter:blur(12px);
+}
+
+@keyframes openPanel{
+from{
+opacity:0;
+transform:scale(.94);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+dialog h2{
+font-size:30px;
+margin:20px 0 12px;
+letter-spacing:-1px;
+}
+
+dialog p{
+overflow-wrap:anywhere;
+}
+
+dialog input:not([type=checkbox]){
+width:100%;
+margin:8px 0;
+}
+
+.close{
+float:right;
+background:#ffffff12;
+color:white;
+width:36px;
+height:36px;
+border-radius:50%;
+font-size:18px;
+}
+
+.panelLogo{
+font-size:19px;
+font-weight:900;
+color:#65aaff;
+letter-spacing:3px;
+}
+
+.full{
+width:100%;
+margin-top:15px;
+}
+
+#accessCode{
+font-family:monospace;
+font-size:28px;
+text-align:center;
+letter-spacing:12px;
+}
+
+.authLink{
+background:transparent;
+color:#74b6ff;
+padding:12px 5px;
+font-size:14px;
+}
+
+.remember{
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:12px;
+color:#bac7da;
+font-size:14px;
+}
+
+.remember input{
+width:18px;
+height:18px;
+accent-color:#268aff;
+}
+
+.avatar{
+width:85px;
+height:85px;
+border-radius:50%;
+background:linear-gradient(135deg,#268aff,#753aff);
+display:grid;
+place-items:center;
+font-size:38px;
+font-weight:bold;
+margin:20px auto;
+}
+
+#userProfile{
+text-align:center;
+}
+
+#logoutBtn{
+background:#c43c51;
+}
+
+/* ABOUT */
 
 .steps{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
 }
 
 .steps article{
 padding:25px;
 background:#101217;
 border:1px solid #252b35;
-border-radius:18px
+border-radius:18px;
 }
 
 .steps b{
 color:#7bb8ff;
-font-size:28px
+font-size:28px;
 }
 
 footer{
 text-align:center;
 padding:45px;
 color:#8b94a5;
-border-top:1px solid #252b35
+border-top:1px solid #252b35;
 }
 
-.hint{
-font:10px monospace;
+/* MOBILE */
+
+@media(max-width:700px){
+
+nav{
+gap:10px;
+padding:8px 12px;
+}
+
+nav a,nav button{
+font-size:12px;
+padding:3px;
+}
+
+nav strong{
+font-size:17px;
+}
+
+#accountBtn{
+padding:10px 12px;
+}
+
+main{
+padding:50px 16px;
+}
+
+#timer{
+gap:7px;
+}
+
+.timeBox{
+padding:14px 3px;
+}
+
+.timeBox span{
+font-size:10px;
+}
+
+.eyebrow{
 letter-spacing:3px;
-color:#7090ba;
-margin-top:22px
 }
 
-@media(max-width:520px){
-nav{gap:12px}
-nav a{font-size:11px}
-nav .btn{padding:10px 13px}
+}
+
+@media(max-width:500px){
+
+nav .aboutLink{
+display:none;
+}
+
+nav{
+gap:8px;
+}
+
+nav strong{
+font-size:15px;
+}
+
+}
+
+@media(max-width:370px){
+
+nav strong{
+display:none;
+}
+
 }
 
 @media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.game,.btn{transition:none}
-.down{animation:none}
+
+html{
+scroll-behavior:auto;
+}
+
+*{
+animation:none!important;
+transition:none!important;
+}
+
 }
 </style>
+
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
+
 <strong>BSG</strong>
+
 <a href="#home">Home</a>
+
 <a href="#games">Games</a>
-<a href="#about">About</a>
-<a class="btn" href="#games">Get games</a>
+
+<a href="#store">Store</a>
+
+<button id="codesBtn">Codes</button>
+
+<a class="aboutLink" href="#about">About</a>
+
+<button id="accountBtn">Sign in</button>
+
 </nav>
+
+<!-- CODES PANEL -->
+
+<dialog id="codesModal">
+
+<button class="close"
+id="closeCodes"
+aria-label="Close">✕</button>
+
+<div class="panelLogo">BSG GAMES</div>
+
+<h2>Redeem a code</h2>
+
+<p>
+Enter your early access code to unlock
+Grand Tets Auto 1 before its public release.
+</p>
+
+<form id="codeForm">
+
+<input
+id="accessCode"
+type="password"
+inputmode="numeric"
+maxlength="4"
+placeholder="••••"
+aria-label="Early access code"
+autocomplete="off"
+required>
+
+<button type="submit" class="btn gold full">
+Redeem Code
+</button>
+
+</form>
+
+<p id="codeMessage" role="status"></p>
+
+<button class="btn full"
+id="codeDownload"
+hidden>
+Download Grand Tets Auto 1
+</button>
+
+</dialog>
+
+<!-- ACCOUNT PANEL -->
+
+<dialog id="accountModal">
+
+<button class="close"
+id="closeAccount"
+aria-label="Close">✕</button>
+
+<div class="panelLogo">BSG GAMES</div>
+
+<h2 id="authTitle">Welcome back</h2>
+
+<p id="authMessage" role="status">
+Loading accounts...
+</p>
+
+<form id="authForm" hidden>
+
+<input
+id="authEmail"
+type="email"
+placeholder="Email address"
+autocomplete="username"
+aria-label="Email"
+required>
+
+<input
+id="authPassword"
+type="password"
+placeholder="Password"
+autocomplete="current-password"
+aria-label="Password"
+required>
+
+<label class="remember">
+
+<input type="checkbox" id="rememberMe">
+
+Remember me
+
+</label>
+
+<button class="btn full" id="submitAuth">
+Sign in
+</button>
+
+<button type="button"
+class="authLink"
+id="switchAuth">
+Create account
+</button>
+
+<button type="button"
+class="authLink"
+id="forgotAuth">
+Forgot password?
+</button>
+
+</form>
+
+<div id="userProfile" hidden>
+
+<div class="avatar" id="userAvatar">B</div>
+
+<h2>My Account</h2>
+
+<p id="profileEmail"></p>
+
+<button class="btn full" id="logoutBtn">
+Sign out
+</button>
+
+</div>
+
+</dialog>
+
+<!-- HOMEPAGE -->
 
 <section class="hero" id="home">
 
 <canvas id="particles" aria-hidden="true"></canvas>
 
 <div class="hero-content">
-<div class="eyebrow">INDEPENDENT GAMING STUDIO</div>
+
+<div class="eyebrow">
+INDEPENDENT GAMING STUDIO
+</div>
 
 <h1>BSG<br>GAMES</h1>
 
-<p>Six worlds. Endless possibilities. Free to download.</p>
+<p>Six worlds. Endless possibilities.</p>
 
-<a class="btn" href="#games">Explore our games</a>
+<a class="btn" href="#release">
+View upcoming release
+</a>
 
-<div class="hint">MOVE YOUR CURSOR TO INTERACT</div>
+<div class="hint">
+MOVE YOUR CURSOR TO INTERACT
 </div>
 
-<a class="down" href="#games" aria-label="Scroll to games">⌄</a>
+</div>
+
+<a class="down"
+href="#release"
+aria-label="Scroll to release">
+⌄
+</a>
 
 </section>
 
 <main>
 
+<!-- GRAND TETS AUTO COUNTDOWN -->
+
+<section id="release">
+
+<div class="releaseBadge" id="releaseBadge">
+COMING SOON · UPDATE 0.20
+</div>
+
+<h2>Grand Tets Auto 1</h2>
+
+<p>
+Explore Harborfront in an open-world driving
+adventure. Discover the city and take on new missions.
+</p>
+
+<p id="releaseDate">
+Public release · December 29, 2026
+<br>
+12:00 AM Toronto time
+</p>
+
+<div id="timer" role="timer">
+
+<div class="timeBox">
+<b id="days">00</b>
+<span>DAYS</span>
+</div>
+
+<div class="timeBox">
+<b id="hours">00</b>
+<span>HOURS</span>
+</div>
+
+<div class="timeBox">
+<b id="minutes">00</b>
+<span>MINUTES</span>
+</div>
+
+<div class="timeBox">
+<b id="seconds">00</b>
+<span>SECONDS</span>
+</div>
+
+</div>
+
+<div class="releaseButtons">
+
+<button class="btn gold" id="earlyBtn">
+🔑 Redeem Early Access
+</button>
+
+<button class="btn" id="releaseDownload" hidden>
+Download Free · V0.20
+</button>
+
+<a class="btn secondary" href="#store">
+View Store
+</a>
+
+</div>
+
+<p id="releaseStatus"></p>
+
+</section>
+
+<!-- GAME COLLECTION -->
+
 <section id="games">
 
-<div class="eyebrow">THE COLLECTION / 01</div>
+<div class="eyebrow">
+THE COLLECTION
+</div>
+
 <h2>Find your next adventure.</h2>
 
 <div class="tools">
 
-<input id="search" placeholder="Search games" aria-label="Search games">
+<input
+type="search"
+id="search"
+placeholder="Search games..."
+aria-label="Search games">
 
 <select id="genre" aria-label="Filter by genre">
+
 <option>All genres</option>
 <option>Open World</option>
 <option>Simulation</option>
 <option>Arcade</option>
 <option>Adventure</option>
+
 </select>
 
 </div>
@@ -289,13 +1001,89 @@ html{scroll-behavior:auto}
 
 </section>
 
+<!-- STORE -->
+
+<section class="section" id="store">
+
+<div class="eyebrow">
+GRAND TETS AUTO 1
+</div>
+
+<h2>Game Store</h2>
+
+<p>
+Choose an item to contact BSG Games about
+pricing, availability and delivery.
+</p>
+
+<div class="storeGrid">
+
+<a class="storeItem"
+href="mailto:440003682@gapps.yrdsb.ca?subject=Grand%20Tets%20Auto%201%20DLC&body=Hi%20BSG%20Games%2C%20I%20am%20interested%20in%20the%20Grand%20Tets%20Auto%201%20DLC%20packs.%20What%20is%20available%20and%20how%20much%20does%20it%20cost%3F">
+
+<div class="storeIcon">📦</div>
+
+<div class="tag">GAME ADD-ONS</div>
+
+<h3>DLC Packs</h3>
+
+<p>
+Contact BSG Games to find out which DLC
+packs are available for Grand Tets Auto 1.
+</p>
+
+<span class="btn">
+Contact for DLC
+</span>
+
+</a>
+
+<a class="storeItem deluxe"
+href="mailto:440003682@gapps.yrdsb.ca?subject=Grand%20Tets%20Auto%201%20Deluxe%20Edition&body=Hi%20BSG%20Games%2C%20I%20am%20interested%20in%20Grand%20Tets%20Auto%201%20Deluxe%20Edition.%20How%20can%20I%20get%20it%20and%20what%20does%20it%20include%3F">
+
+<div class="storeIcon">👑</div>
+
+<div class="tag" style="color:#ffce63">
+DELUXE EDITION
+</div>
+
+<h3>Grand Tets Auto 1 Deluxe</h3>
+
+<p>
+Ask about Deluxe Edition features,
+pricing and availability.
+</p>
+
+<span class="btn gold">
+Contact for Deluxe
+</span>
+
+</a>
+
+</div>
+
+<p class="contact">
+Clicking an item opens your email application.
+Send the message to complete your inquiry.
+<br>
+Contact: 440003682@gapps.yrdsb.ca
+</p>
+
+</section>
+
+<!-- ABOUT -->
+
 <section class="section" id="about">
 
-<div class="eyebrow">ABOUT / 02</div>
+<div class="eyebrow">ABOUT BSG</div>
 
 <h2>Built for play.</h2>
 
-<p>BSG Games brings together original browser games, from open-world driving to fishing and survival simulations.</p>
+<p>
+BSG Games brings together original browser
+games, from open-world driving to fishing
+and survival simulations.
+</p>
 
 <h2>Ready to play?</h2>
 
@@ -304,43 +1092,92 @@ html{scroll-behavior:auto}
 <article>
 <b>01</b>
 <h3>Choose a game</h3>
-<p>Explore the collection above.</p>
+<p>Explore our collection.</p>
 </article>
 
 <article>
 <b>02</b>
 <h3>Download</h3>
-<p>Save the HTML game to your computer.</p>
+<p>
+Save your game to your computer.
+Extract ZIP downloads first.
+</p>
 </article>
 
 <article>
 <b>03</b>
 <h3>Launch</h3>
-<p>Open the downloaded file in Chrome. Some games need internet access and WebGL.</p>
+<p>
+Open the HTML file in Chrome.
+Some games require internet access and WebGL.
+</p>
 </article>
 
 </div>
+
 </section>
+
 </main>
 
 <footer>
-BSG GAMES · Independent games · Free downloads
+© 2026 BSG GAMES · Independent Gaming Studio
 </footer>
 
 <script>
 
-// GAME COLLECTION
+/* =====================================
+   WEBSITE SETTINGS
+===================================== */
+
+const RELEASE_DATE = Date.parse(
+"2026-12-29T00:00:00-05:00"
+);
+
+const EARLY_ACCESS_CODE = "8121";
+
+const ACCESS_KEY = "bsg-020-access";
+
+const GAME_FILE = "grand-tets-020.zip";
+
+const GITHUB_RAW =
+"https://raw.githubusercontent.com/bro25gay/BSGgames.github.io/main/";
+
+const $ = id => document.getElementById(id);
+
+let redeemed = false;
+
+try{
+
+redeemed =
+localStorage.getItem(ACCESS_KEY) === "yes";
+
+}catch(error){}
+
+function released(){
+
+return Date.now() >= RELEASE_DATE;
+
+}
+
+function hasAccess(){
+
+return released() || redeemed;
+
+}
+
+/* =====================================
+   GAME DATABASE
+===================================== */
 
 const games = [
 
 [
 "Grand Tets Auto 1",
-"Grand-Tets-Auto-1.html",
+GAME_FILE,
 "Open World",
-"Explore Harborfront in Grand Tets Auto 1. Experience the latest Update 0.20.",
-"🌆",
-"#a34d29",
-"UPDATE 0.20"
+"Explore Harborfront in an original open-world driving game. Update 0.20.",
+"🚗",
+"#b65c28"
 ],
 
 [
@@ -356,7 +1193,7 @@ const games = [
 "Wildwater Fishing",
 "wildwater.html",
 "Simulation",
-"Catch fish and upgrade your fishing equipment.",
+"Catch fish, upgrade your fishing equipment and explore the lake.",
 "🎣",
 "#126e77"
 ],
@@ -365,7 +1202,7 @@ const games = [
 "Last Light: Survival",
 "last-light.html",
 "Simulation",
-"Gather resources, craft tools and experience a survival simulation.",
+"Gather resources, craft tools and survive the night on an island.",
 "🌲",
 "#355c3c"
 ],
@@ -390,63 +1227,511 @@ const games = [
 
 ];
 
-const grid = document.querySelector("#grid");
+/* =====================================
+   GAME DISPLAY
+===================================== */
 
 function render(){
 
-let q = document.querySelector("#search").value.toLowerCase();
-let g = document.querySelector("#genre").value;
+const search =
+$("search").value.toLowerCase().trim();
 
-let shown = games.filter(x =>
-(x[0]+" "+x[2]).toLowerCase().includes(q)
-&& (g==="All genres" || g===x[2])
+const genre =
+$("genre").value;
+
+const shown = games.filter(game =>
+
+(game[0]+" "+game[2])
+.toLowerCase()
+.includes(search)
+
+&&
+
+(genre === "All genres" || genre === game[2])
+
 );
 
-grid.innerHTML = shown.map(([n,f,g,d,e,c,badge])=>`
+$("grid").innerHTML = "";
 
-<article class="game">
+for(const [name,file,type,description,emoji,color]
+of shown){
 
-<div class="art" style="--c:${c}">
-${badge ? `<span class="new">${badge}</span>` : ''}
-${e}
+const locked =
+file === GAME_FILE && !hasAccess();
+
+const early =
+file === GAME_FILE && redeemed && !released();
+
+const card =
+document.createElement("article");
+
+card.className = "game";
+
+card.innerHTML = `
+
+<div class="art" style="--c:${color}">
+
+<div class="artIcon">${emoji}</div>
+
+${locked
+? '<div class="lockBadge">🔒 DEC 29</div>'
+: early
+? '<div class="lockBadge">EARLY ACCESS</div>'
+: ''}
+
 </div>
 
 <div class="info">
 
-<span class="tag">FREE / ${g}</span>
+<span class="tag">
 
-<h3>${n}</h3>
+${locked
+? "COMING SOON"
+: early
+? "EARLY ACCESS"
+: "FREE"}
 
-<p>${d}</p>
+ / ${type}
 
-<a class="btn"
-href="${encodeURIComponent(f)}"
-download="${f}">
-Download game ↓
-</a>
+</span>
+
+<h3>${name}</h3>
+
+<p>${description}</p>
+
+<button class="btn ${locked?'lockedBtn':''}">
+
+${locked
+? "🔒 Enter Early Access Code"
+: "Download Game ↓"}
+
+</button>
 
 </div>
 
-</article>
+`;
 
-`).join("");
+const button = card.querySelector("button");
 
-document.querySelector("#empty").hidden = shown.length>0;
+button.onclick = ()=>{
+
+if(locked && !hasAccess()){
+
+openCodes();
+
+}else{
+
+downloadGame(file,button);
 
 }
 
-document.querySelector("#search").oninput=render;
-document.querySelector("#genre").onchange=render;
+};
+
+$("grid").appendChild(card);
+
+}
+
+$("empty").hidden = shown.length > 0;
+
+}
+
+$("search").oninput = render;
+
+$("genre").onchange = render;
+
+/* =====================================
+   COUNTDOWN SYSTEM
+===================================== */
+
+let previousAccess = null;
+
+let previousRelease = null;
+
+function updateCountdown(){
+
+const remaining = Math.max(
+0,
+Math.ceil((RELEASE_DATE-Date.now())/1000)
+);
+
+const days = Math.floor(remaining/86400);
+
+const hours = Math.floor(remaining/3600)%24;
+
+const minutes = Math.floor(remaining/60)%60;
+
+const seconds = remaining%60;
+
+$("days").textContent =
+String(days).padStart(2,"0");
+
+$("hours").textContent =
+String(hours).padStart(2,"0");
+
+$("minutes").textContent =
+String(minutes).padStart(2,"0");
+
+$("seconds").textContent =
+String(seconds).padStart(2,"0");
+
+const publicRelease = released();
+
+const access = hasAccess();
+
+$("timer").hidden = publicRelease;
+
+$("earlyBtn").hidden = access;
+
+$("releaseDownload").hidden = !access;
+
+if(publicRelease){
+
+$("releaseBadge").textContent =
+"AVAILABLE NOW · UPDATE 0.20";
+
+$("releaseDate").textContent =
+"Grand Tets Auto 1 is now available to everyone.";
+
+$("releaseStatus").textContent =
+"✓ Public release unlocked!";
+
+$("releaseStatus").className = "success";
+
+}else if(redeemed){
+
+$("releaseBadge").textContent =
+"EARLY ACCESS UNLOCKED";
+
+$("releaseStatus").textContent =
+"✓ You have free early access on this device.";
+
+$("releaseStatus").className = "success";
+
+}else{
+
+$("releaseBadge").textContent =
+"COMING SOON · UPDATE 0.20";
+
+$("releaseStatus").textContent =
+"Have a code? Unlock the game before December 29.";
+
+$("releaseStatus").className = "";
+
+}
+
+if(
+access !== previousAccess ||
+publicRelease !== previousRelease
+){
+
+previousAccess = access;
+
+previousRelease = publicRelease;
 
 render();
 
-// INTERACTIVE PARTICLE ENGINE
+if($("codesModal").open){
 
-const canvas = document.querySelector("#particles");
+refreshCodes();
+
+}
+
+}
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+/* =====================================
+   EARLY ACCESS CODE PANEL
+===================================== */
+
+function refreshCodes(){
+
+$("codeForm").hidden = hasAccess();
+
+$("codeDownload").hidden = !hasAccess();
+
+$("codeMessage").className = "";
+
+if(released()){
+
+$("codeMessage").textContent =
+"The game is now available to everyone!";
+
+$("codeMessage").className = "success";
+
+}else if(redeemed){
+
+$("codeMessage").textContent =
+"✓ Early access already unlocked on this device!";
+
+$("codeMessage").className = "success";
+
+}else{
+
+$("codeMessage").textContent = "";
+
+}
+
+}
+
+function openCodes(){
+
+$("accessCode").value = "";
+
+refreshCodes();
+
+$("codesModal").showModal();
+
+if(!hasAccess()){
+
+$("accessCode").focus();
+
+}
+
+}
+
+$("codesBtn").onclick = openCodes;
+
+$("earlyBtn").onclick = openCodes;
+
+$("closeCodes").onclick = ()=>{
+
+$("codesModal").close();
+
+};
+
+$("codeForm").onsubmit = event => {
+
+event.preventDefault();
+
+const code = $("accessCode").value.trim();
+
+if(released()){
+
+refreshCodes();
+
+return;
+
+}
+
+if(code === EARLY_ACCESS_CODE){
+
+redeemed = true;
+
+let saved = false;
+
+try{
+
+localStorage.setItem(
+ACCESS_KEY,
+"yes"
+);
+
+saved = true;
+
+}catch(error){}
+
+$("accessCode").value = "";
+
+updateCountdown();
+
+refreshCodes();
+
+$("codeMessage").textContent = saved
+
+? "✓ Code redeemed! Grand Tets Auto 1 is now unlocked for free. Your early access has been saved."
+
+: "✓ Game unlocked! Your browser could not save access permanently.";
+
+$("codeMessage").className = "success";
+
+}else{
+
+$("codeMessage").textContent =
+"✕ Incorrect code. Please try again.";
+
+$("codeMessage").className = "error";
+
+$("accessCode").value = "";
+
+$("accessCode").focus();
+
+}
+
+};
+
+$("codeDownload").onclick = ()=>{
+
+downloadGame(
+GAME_FILE,
+$("codeDownload")
+);
+
+};
+
+$("releaseDownload").onclick = ()=>{
+
+downloadGame(
+GAME_FILE,
+$("releaseDownload")
+);
+
+};
+
+window.addEventListener("storage",event=>{
+
+if(event.key === ACCESS_KEY){
+
+redeemed = event.newValue === "yes";
+
+updateCountdown();
+
+}
+
+});
+
+/* =====================================
+   DOWNLOAD SYSTEM
+===================================== */
+
+async function downloadGame(filename,button){
+
+if(filename === GAME_FILE && !hasAccess()){
+
+openCodes();
+
+return;
+
+}
+
+const original = button.textContent;
+
+button.disabled = true;
+
+button.textContent = "Downloading...";
+
+const encoded = encodeURIComponent(filename);
+
+const locations = [
+
+"./"+encoded,
+
+GITHUB_RAW+encoded
+
+];
+
+try{
+
+let data = null;
+
+for(const location of locations){
+
+try{
+
+const response = await fetch(location);
+
+if(!response.ok) continue;
+
+const buffer = await response.arrayBuffer();
+
+if(buffer.byteLength < 1000) continue;
+
+if(filename.endsWith(".zip")){
+
+const bytes = new Uint8Array(buffer);
+
+if(bytes[0] !== 80 || bytes[1] !== 75){
+
+continue;
+
+}
+
+}
+
+data = buffer;
+
+break;
+
+}catch(error){
+
+console.warn(error);
+
+}
+
+}
+
+if(!data){
+
+throw new Error("Game file missing.");
+
+}
+
+const blob = new Blob(
+[data],
+{type:"application/octet-stream"}
+);
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+
+link.download = filename;
+
+document.body.appendChild(link);
+
+link.click();
+
+link.remove();
+
+setTimeout(()=>{
+
+URL.revokeObjectURL(url);
+
+},30000);
+
+button.textContent = "✓ Download started!";
+
+}catch(error){
+
+button.textContent = "Download failed";
+
+alert(
+"Could not download "+filename+
+". Check that the game file is uploaded to GitHub."
+);
+
+}finally{
+
+setTimeout(()=>{
+
+button.disabled = false;
+
+button.textContent = original;
+
+},2500);
+
+}
+
+}
+
+/* =====================================
+   INTERACTIVE PARTICLE ENGINE
+===================================== */
+
+const canvas = $("particles");
+
 const ctx = canvas.getContext("2d");
+
 const hero = document.querySelector(".hero");
 
 let w,h,t=0;
+
 let visible=true;
 
 const reducedMotion = matchMedia(
@@ -454,19 +1739,23 @@ const reducedMotion = matchMedia(
 ).matches;
 
 const mouse = {
+
 x:-9999,
 y:-9999,
 active:false
+
 };
 
 function resize(){
 
 w=canvas.clientWidth;
+
 h=canvas.clientHeight;
 
 const dpr=Math.min(devicePixelRatio||1,2);
 
 canvas.width=w*dpr;
+
 canvas.height=h*dpr;
 
 ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -477,38 +1766,50 @@ resize();
 
 addEventListener("resize",resize);
 
-hero.addEventListener("pointermove",e=>{
+hero.addEventListener("pointermove",event=>{
 
 const rect=canvas.getBoundingClientRect();
 
-mouse.x=e.clientX-rect.left;
-mouse.y=e.clientY-rect.top;
+mouse.x=event.clientX-rect.left;
+
+mouse.y=event.clientY-rect.top;
+
 mouse.active=true;
 
 });
 
 hero.addEventListener("pointerleave",()=>{
+
 mouse.active=false;
+
 });
 
 hero.addEventListener("pointercancel",()=>{
+
 mouse.active=false;
+
 });
 
-hero.addEventListener("pointerup",e=>{
-if(e.pointerType==="touch"){
+hero.addEventListener("pointerup",event=>{
+
+if(event.pointerType==="touch"){
+
 mouse.active=false;
+
 }
-});
 
-// PARTICLE COUNT
+});
 
 const count=innerWidth<600?3500:8500;
 
-const dots=Array.from({length:count},()=>({
+const dots=Array.from(
+{length:count},
+()=>({
 
 a:Math.random()*Math.PI*2,
+
 b:Math.acos(2*Math.random()-1),
+
 k:Math.random(),
 
 ox:0,
@@ -516,34 +1817,39 @@ oy:0,
 vx:0,
 vy:0
 
-}));
+})
+);
 
-// CLICK SHOCKWAVE
+/* CLICK EXPLOSION */
 
-hero.addEventListener("pointerdown",e=>{
+hero.addEventListener("pointerdown",event=>{
 
-if(e.target.closest("a")||reducedMotion)return;
+if(event.target.closest("a")||reducedMotion)
+return;
 
 const rect=canvas.getBoundingClientRect();
 
-const mx=e.clientX-rect.left;
-const my=e.clientY-rect.top;
+const mx=event.clientX-rect.left;
+
+const my=event.clientY-rect.top;
 
 for(const p of dots){
 
 if(p.px===undefined)continue;
 
-let dx=p.px+p.ox-mx;
-let dy=p.py+p.oy-my;
+const dx=p.px+p.ox-mx;
 
-let dist=Math.hypot(dx,dy);
+const dy=p.py+p.oy-my;
 
-if(dist<300){
+const distance=Math.hypot(dx,dy);
 
-let force=(1-dist/300)*45;
+if(distance<300){
 
-p.vx+=dx/Math.max(dist,1)*force;
-p.vy+=dy/Math.max(dist,1)*force;
+const force=(1-distance/300)*45;
+
+p.vx+=dx/Math.max(distance,1)*force;
+
+p.vy+=dy/Math.max(distance,1)*force;
 
 }
 
@@ -551,11 +1857,15 @@ p.vy+=dy/Math.max(dist,1)*force;
 
 });
 
+if("IntersectionObserver" in window){
+
 new IntersectionObserver(entries=>{
+
 visible=entries[0].isIntersecting;
+
 }).observe(hero);
 
-// PARTICLE ANIMATION
+}
 
 function frame(){
 
@@ -566,58 +1876,72 @@ if(!visible)return;
 ctx.clearRect(0,0,w,h);
 
 const r=Math.min(w,h)*.39;
+
 const radius=180;
 
 for(const p of dots){
 
-let x=Math.sin(p.b)*Math.cos(p.a+t);
-let z=Math.sin(p.b)*Math.sin(p.a+t);
-let y=Math.cos(p.b);
+const x=Math.sin(p.b)*Math.cos(p.a+t);
 
-let scale=1/(1.6-z*.45);
+const z=Math.sin(p.b)*Math.sin(p.a+t);
 
-let wave=1+.13*Math.sin(
+const y=Math.cos(p.b);
+
+const scale=1/(1.6-z*.45);
+
+const wave=1+.13*Math.sin(
 p.a*5+p.b*8+t*2
 );
 
-let px=w/2+x*r*scale*wave*1.6;
-let py=h/2+y*r*scale*wave*1.6;
+const px=w/2+x*r*scale*wave*1.6;
+
+const py=h/2+y*r*scale*wave*1.6;
 
 p.px=px;
+
 p.py=py;
 
-let dx=px+p.ox-mouse.x;
-let dy=py+p.oy-mouse.y;
+const dx=px+p.ox-mouse.x;
 
-let distance=Math.hypot(dx,dy);
+const dy=py+p.oy-mouse.y;
 
-// SPREAD PARTICLES AWAY FROM CURSOR
+const distance=Math.hypot(dx,dy);
 
-if(mouse.active && distance<radius && !reducedMotion){
+/* MOUSE REPULSION */
 
-let force=Math.pow(1-distance/radius,1.4)*16;
+if(
+mouse.active &&
+distance<radius &&
+!reducedMotion
+){
+
+const force=Math.pow(
+1-distance/radius,1.4
+)*16;
 
 p.vx+=dx/Math.max(distance,1)*force;
+
 p.vy+=dy/Math.max(distance,1)*force;
 
 }
 
-// SPRING PHYSICS
+/* SPRING PHYSICS */
 
 p.vx-=p.ox*.018;
+
 p.vy-=p.oy*.018;
 
-// FRICTION
-
 p.vx*=.91;
+
 p.vy*=.91;
 
 p.ox+=p.vx;
+
 p.oy+=p.vy;
 
-let displacement=Math.hypot(p.ox,p.oy);
+const displacement=Math.hypot(p.ox,p.oy);
 
-let alpha=.15+.7*(z+1)/2;
+const alpha=.15+.7*(z+1)/2;
 
 let color;
 
@@ -635,9 +1959,10 @@ color="36,110,255";
 
 }
 
-ctx.fillStyle=`rgba(${color},${alpha})`;
+ctx.fillStyle=
+"rgba("+color+","+alpha+")";
 
-let size=p.k>.9?2:1.15;
+const size=p.k>.9?2:1.15;
 
 ctx.fillRect(
 px+p.ox,
@@ -653,6 +1978,376 @@ if(!reducedMotion)t+=.004;
 }
 
 frame();
+
+</script>
+
+<script type="module">
+
+/* =====================================
+   FIREBASE ACCOUNT SETTINGS
+===================================== */
+
+const firebaseConfig = {
+
+apiKey:"YOUR_API_KEY",
+
+authDomain:"YOUR_PROJECT.firebaseapp.com",
+
+projectId:"YOUR_PROJECT",
+
+appId:"YOUR_APP_ID"
+
+};
+
+/* =====================================
+   ACCOUNT SYSTEM
+===================================== */
+
+const get=id=>document.getElementById(id);
+
+const modal=get("accountModal");
+
+const form=get("authForm");
+
+const message=get("authMessage");
+
+const accountButton=get("accountBtn");
+
+const profile=get("userProfile");
+
+let auth;
+
+let api;
+
+let signup=false;
+
+accountButton.onclick=()=>{
+
+modal.showModal();
+
+};
+
+get("closeAccount").onclick=()=>{
+
+modal.close();
+
+};
+
+modal.addEventListener("close",()=>{
+
+get("authPassword").value="";
+
+});
+
+function setMessage(text,type=""){
+
+message.textContent=text;
+
+message.className=type;
+
+}
+
+function showLogin(){
+
+signup=false;
+
+get("authTitle").textContent="Welcome back";
+
+get("submitAuth").textContent="Sign in";
+
+get("switchAuth").textContent="Create account";
+
+get("forgotAuth").hidden=false;
+
+get("authPassword").autocomplete=
+"current-password";
+
+setMessage("Sign in to your BSG Games account.");
+
+}
+
+get("switchAuth").onclick=()=>{
+
+get("authPassword").value="";
+
+if(signup){
+
+showLogin();
+
+return;
+
+}
+
+signup=true;
+
+get("authTitle").textContent="Create account";
+
+get("submitAuth").textContent="Create account";
+
+get("switchAuth").textContent=
+"Already have an account?";
+
+get("forgotAuth").hidden=true;
+
+get("authPassword").autocomplete="new-password";
+
+setMessage("Join BSG Games for free.");
+
+};
+
+function displayError(error){
+
+const errors={
+
+"auth/invalid-email":
+"Enter a valid email address.",
+
+"auth/invalid-credential":
+"Incorrect email or password.",
+
+"auth/weak-password":
+"Choose a stronger password.",
+
+"auth/email-already-in-use":
+"Try signing in or resetting your password.",
+
+"auth/network-request-failed":
+"Check your internet connection.",
+
+"auth/too-many-requests":
+"Too many attempts. Try again later.",
+
+"auth/operation-not-allowed":
+"Email sign-in is not enabled."
+
+};
+
+setMessage(
+errors[error.code]||
+"Account request failed.",
+"error"
+);
+
+}
+
+async function setupAccounts(){
+
+if(firebaseConfig.apiKey==="YOUR_API_KEY"){
+
+get("authTitle").textContent="BSG Accounts";
+
+setMessage(
+"Accounts are being set up. You can still redeem early access codes and download available games."
+);
+
+return;
+
+}
+
+try{
+
+const base=
+"https://www.gstatic.com/firebasejs/11.10.0/";
+
+const [firebase,firebaseAuth]=
+await Promise.all([
+
+import(base+"firebase-app.js"),
+
+import(base+"firebase-auth.js")
+
+]);
+
+api=firebaseAuth;
+
+const app=firebase.initializeApp(
+firebaseConfig
+);
+
+auth=api.getAuth(app);
+
+api.onAuthStateChanged(auth,user=>{
+
+if(user){
+
+form.hidden=true;
+
+profile.hidden=false;
+
+get("authTitle").textContent="Welcome!";
+
+setMessage(
+"You are signed in.",
+"success"
+);
+
+get("profileEmail").textContent=user.email;
+
+get("userAvatar").textContent=
+(user.email||"B")
+.charAt(0)
+.toUpperCase();
+
+accountButton.textContent="Account";
+
+}else{
+
+form.hidden=false;
+
+profile.hidden=true;
+
+accountButton.textContent="Sign in";
+
+showLogin();
+
+}
+
+});
+
+}catch(error){
+
+setMessage(
+"Account service unavailable. Please try again later.",
+"error"
+);
+
+}
+
+}
+
+form.onsubmit=async event=>{
+
+event.preventDefault();
+
+if(!auth)return;
+
+const email=get("authEmail").value.trim();
+
+const password=get("authPassword").value;
+
+const remember=get("rememberMe").checked;
+
+const creating=signup;
+
+get("submitAuth").disabled=true;
+
+get("switchAuth").disabled=true;
+
+get("forgotAuth").disabled=true;
+
+setMessage(
+creating?"Creating account...":"Signing in..."
+);
+
+try{
+
+await api.setPersistence(
+
+auth,
+
+remember
+
+?api.browserLocalPersistence
+
+:api.browserSessionPersistence
+
+);
+
+if(creating){
+
+await api.createUserWithEmailAndPassword(
+auth,email,password
+);
+
+}else{
+
+await api.signInWithEmailAndPassword(
+auth,email,password
+);
+
+}
+
+form.reset();
+
+}catch(error){
+
+displayError(error);
+
+}finally{
+
+get("submitAuth").disabled=false;
+
+get("switchAuth").disabled=false;
+
+get("forgotAuth").disabled=false;
+
+}
+
+};
+
+get("forgotAuth").onclick=async()=>{
+
+if(!auth)return;
+
+const email=get("authEmail").value.trim();
+
+if(!email){
+
+setMessage(
+"Enter your email first.",
+"error"
+);
+
+return;
+
+}
+
+get("forgotAuth").disabled=true;
+
+try{
+
+await api.sendPasswordResetEmail(
+auth,email
+);
+
+setMessage(
+"If your account exists, check your email for a reset link.",
+"success"
+);
+
+}catch(error){
+
+displayError(error);
+
+}finally{
+
+get("forgotAuth").disabled=false;
+
+}
+
+};
+
+get("logoutBtn").onclick=async()=>{
+
+if(!auth)return;
+
+try{
+
+await api.signOut(auth);
+
+form.reset();
+
+modal.close();
+
+}catch(error){
+
+displayError(error);
+
+}
+
+};
+
+setupAccounts();
 
 </script>
 
